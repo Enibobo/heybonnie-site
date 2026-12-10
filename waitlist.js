@@ -59,6 +59,7 @@ const WAITLIST_ENDPOINT = 'https://formspree.io/f/mqpbpzyz';
   function runHTML() {
     const dayItems = days.map((t, i) => `<span class="wl-cyc" style="animation-delay:${(8.4 + i * 1.8).toFixed(2)}s">${t}</span>`).join('');
     return stageHTML() + `
+    <div class="wl-fade" aria-hidden="true"></div>
     <header class="wl-rise wl-header">
       <a class="logo" href="./" aria-label="Bonnie home"><video src="${A}bonnie-mark.mp4" autoplay muted loop playsinline aria-hidden="true"></video><span class="word" aria-hidden="true">Bonnie</span></a>
     </header>
@@ -78,7 +79,8 @@ const WAITLIST_ENDPOINT = 'https://formspree.io/f/mqpbpzyz';
         </h1>
         <div class="wl-act">
           <div class="wl-formwrap" id="formwrap">${formHTML()}</div>
-          <p>One email when your invite is ready. Nothing else.</p>
+          <p class="wl-onemail">One email when your invite is ready. Nothing else.</p>
+          <p class="wl-mnote"><span class="wl-mbeta">Bonnie is in private beta.</span><a href="privacy.html">Privacy policy</a></p>
         </div>
       </div>
     </section>`;
