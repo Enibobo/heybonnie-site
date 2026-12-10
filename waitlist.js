@@ -113,7 +113,7 @@ const WAITLIST_ENDPOINT = 'https://formspree.io/f/mqpbpzyz';
 
   // Sound
   let ctx = null, started = false;
-  const t0 = performance.now();
+  let t0 = performance.now();
   function audio() {
     if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
@@ -225,9 +225,20 @@ const WAITLIST_ENDPOINT = 'https://formspree.io/f/mqpbpzyz';
     setTimeout(() => { el.remove(); live--; }, life + 60);
   });
 
-  renderAll();
-  // Plays right away where the browser allows sound without a tap.
-  const c = audio();
-  if (c && c.state === 'running') { started = true; detach(); score(0); }
+  // Browsers only allow sound after a tap, so the site opens on a short "Enter Bonnie"
+  // screen. That tap unlocks sound and starts the opening with its music.
+  const gate = document.getElementById('gate');
+  detach();
   paintSound();
+  document.getElementById('enter').addEventListener('click', () => {
+    const c = primeInGesture();
+    const go = () => {
+      started = true; t0 = performance.now();
+      main.classList.remove('wl-gated'); gate.classList.add('out');
+      setTimeout(() => gate.remove(), 600);
+      renderAll(); paintSound();
+      if (c && c.state === 'running') score(0);
+    };
+    if (c) c.resume().then(go, go); else go();
+  });
 })();
