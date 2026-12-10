@@ -1,0 +1,11 @@
+/* Shared by every page on heybonnie.app */
+body{margin:0;background:#f6f4f2}
+a{color:#1c1917}
+video{mix-blend-mode:multiply}
+.wl-cur,.wl-cur *{cursor:url(assets/cursor.svg) 5 3,auto}
+.wl-cur input{cursor:text}
+@keyframes bonnie-sheen{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.logo{display:inline-flex;flex-direction:row;align-items:center;gap:5px;font-family:'Funnel Display','Helvetica Neue',Arial,sans-serif;text-decoration:none}
+.logo video{display:block;width:45px;height:40px;object-fit:contain;background:#f7f4f2}
+.logo .word{font-size:21px;line-height:1.05;font-weight:500;letter-spacing:-.035em;padding:0 .04em .08em;background-size:220% 100%;animation:bonnie-sheen 7s ease-in-out infinite alternate;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(175deg,#2a2816 0%,#5f5d34 28%,#e9e4c9 46%,#8c8150 58%,#a9864a 74%,#2e2a1a 100%)}
+@media (prefers-reduced-motion:reduce){.logo .word{animation:none}}

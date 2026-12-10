@@ -1,10 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonnie privacy</title>
-<style>body{font:16px/1.55 -apple-system,system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;color:#1c1917;background:#f7f4f2}h1{font-size:28px}h2{font-size:18px;margin-top:28px}</style>
-</head><body>
-<h1>Bonnie privacy</h1>
-<p>Bonnie is a personal styling app. It dresses you from your own wardrobe. This page says what Bonnie reads, why, and how you stay in control.</p>
+<meta name="description" content="What Bonnie reads, why, and how you stay in control.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+a:hover{color:#4a4845}
+.pv{min-height:100vh;background:#f6f4f2;color:#1c1917;font-family:'Funnel Sans','Helvetica Neue',Arial,sans-serif}
+.pv header{display:flex;align-items:center;justify-content:space-between;padding:26px 56px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(28,25,23,.08);font-size:14px;color:#4a4845;text-decoration:none}
+.pv article{max-width:640px;margin:0 auto;padding:72px 24px 120px;text-align:center}
+.pv h1{margin:0 0 24px;font-family:'Funnel Display',sans-serif;font-weight:300;font-size:clamp(48px,6vw,80px);line-height:1.02;letter-spacing:-.04em;color:#000}
+.pv h1 em{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400;font-size:.9em}
+.pv h2{margin:56px 0 16px;font-family:'Funnel Display',sans-serif;font-weight:300;font-size:32px;line-height:1.15;letter-spacing:-.03em;color:#000}
+.pv p{margin:0 0 16px;font-family:'Libre Baskerville',Georgia,serif;font-size:17px;line-height:1.75;color:#4a4845}
+.pv p.lede{font-size:19px;color:#1c1917}
+.pv p a{text-underline-offset:3px}
+@media (max-width:700px){.pv header{padding:20px 24px}.pv article{padding-top:40px}}
+</style>
+</head>
+<body>
+<main class="pv wl-cur">
+<header>
+<a class="logo" href="./" aria-label="Bonnie home"><video src="assets/bonnie-mark.mp4" autoplay muted loop playsinline aria-hidden="true"></video><span class="word" aria-hidden="true">Bonnie</span></a>
+<a class="back" href="./"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to Bonnie</a>
+</header>
+<article>
+<h1>Bonnie <em>privacy</em></h1>
+<p class="lede">Bonnie is a personal styling app. It dresses you from your own wardrobe. This page says what Bonnie reads, why, and how you stay in control.</p>
 
 <h2>Google Calendar</h2>
 <p>If you connect Google Calendar, Bonnie reads the events on your main calendar: their titles, times and places. It uses them only to suggest what to wear for your day and to show your plans beside your outfits. Bonnie can only read. It never creates, changes or deletes events, and it never shares them.</p>
@@ -17,7 +46,13 @@
 <p>Your wardrobe, looks and plans are stored privately for your account. Access to Google Calendar and Pinterest is kept encrypted on Bonnie's server and is never sent to your phone or to anyone else. Event and pin details are read when needed and are not sold, shared or used for advertising.</p>
 <p>Ask Bonnie, the stylist inside the app, is powered by Anthropic's Claude. When you ask Bonnie something, the details it needs to answer, such as today's events or a pin you picked, are sent to Claude to write the reply.</p>
 
+<h2>Invites</h2>
+<p>If you request an invite on this site, Bonnie keeps your email address only to send you one email when your invite is ready. It is not used for anything else, and it is never sold or shared.</p>
+
 <h2>Your control</h2>
 <p>You can disconnect Google Calendar or Pinterest in the app at any time. Bonnie then deletes the access it kept. You can also remove Bonnie's access from your Google Account or Pinterest settings.</p>
 <p>Questions or a request to delete your data: use Disconnect in the app, or delete your Bonnie account.</p>
-</body></html>
+</article>
+</main>
+</body>
+</html>
