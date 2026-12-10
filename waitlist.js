@@ -148,29 +148,54 @@ const WAITLIST_ENDPOINT = 'https://formspree.io/f/mqpbpzyz';
     if (!audio()) return; const t = ctx.currentTime + 0.02;
     [659.25, 783.99, 987.77, 1318.5, 1567.98].forEach((f, i) => { tone(t + i * 0.06, f, 0.9, 0.07, 'sine'); tone(t + i * 0.06, f * 2, 0.3, 0.02, 'triangle'); });
   }
-  // Browsers only allow sound after the first tap or key press, so the score joins in where the animation is by then.
-  function startLate() {
-    if (!state.sound || started) return;
-    const c = audio(); if (!c) return;
-    c.resume().then(() => { if (started || !state.sound) return; started = true; score((performance.now() - t0) / 1000); }).catch(() => {});
+  // Browsers only play sound after a tap, click or key press. On iPhone that has to be a
+  // finished tap (touchend or click), and the sound has to start inside that tap.
+  const playing = () => !!(state.sound && ctx && ctx.state === 'running');
+  function primeInGesture() {
+    const c = audio(); if (!c) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    try { // a silent blip played inside the tap unlocks Safari's audio
+      const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();
+      s.buffer = b; s.connect(c.destination); s.start(0);
+    } catch (e) {}
+    return c;
   }
-  const unlockEvents = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
-  function unlock() { startLate(); unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock, true)); }
+  const unlockEvents = ['pointerup', 'touchend', 'click', 'keydown'];
+  function unlock(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#sound')) return; // the sound button handles itself
+    if (!state.sound || started) return;
+    // Once the opening has played there is nothing left to hear: leave the button showing
+    // sound off, so a tap on it replays the opening with music.
+    if ((performance.now() - t0) / 1000 > 10.5) { detach(); return; }
+    const c = primeInGesture(); if (!c) return;
+    c.resume().then(() => {
+      if (c.state !== 'running' || started || !state.sound) return;
+      started = true; detach(); paintSound();
+      score((performance.now() - t0) / 1000);
+    }).catch(() => {});
+  }
+  function detach() { unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock, true)); }
   unlockEvents.forEach((ev) => window.addEventListener(ev, unlock, true));
 
   const soundBtn = document.getElementById('sound');
   function paintSound() {
-    const label = state.sound ? 'Turn sound off' : 'Turn sound on';
-    soundBtn.setAttribute('aria-pressed', String(state.sound));
+    const on = playing();
+    const label = on ? 'Turn sound off' : 'Turn sound on';
+    soundBtn.setAttribute('aria-pressed', String(on));
     soundBtn.setAttribute('aria-label', label); soundBtn.title = label;
-    document.getElementById('sound-on').hidden = !state.sound;
-    document.getElementById('sound-off').hidden = state.sound;
+    document.getElementById('sound-on').hidden = !on;
+    document.getElementById('sound-off').hidden = on;
   }
   soundBtn.addEventListener('click', () => {
-    if (state.sound) { state.sound = false; paintSound(); try { ctx && ctx.suspend(); } catch (e) {} return; }
-    state.sound = true; paintSound(); audio(); started = true;
-    run.innerHTML = '';
-    setTimeout(() => { renderAll(); score(0); }, 40);
+    if (playing()) { state.sound = false; try { ctx.suspend(); } catch (e) {} paintSound(); return; }
+    // Turning sound on replays the opening with its music, as in the design.
+    state.sound = true; started = true; detach();
+    const c = primeInGesture(); if (!c) return;
+    c.resume().then(() => {
+      paintSound();
+      run.innerHTML = '';
+      setTimeout(() => { renderAll(); score(0); }, 40);
+    }).catch(() => {});
   });
 
   // Cursor trail of clothes
@@ -203,5 +228,6 @@ const WAITLIST_ENDPOINT = 'https://formspree.io/f/mqpbpzyz';
   renderAll();
   // Plays right away where the browser allows sound without a tap.
   const c = audio();
-  if (c && c.state === 'running') { started = true; score(0); }
+  if (c && c.state === 'running') { started = true; detach(); score(0); }
+  paintSound();
 })();
