@@ -3,7 +3,7 @@
 // Where invite requests are sent. Leave empty until a form service or Bonnie's own
 // server is chosen: the form then says so instead of pretending to save the email.
 // It receives a POST with JSON {"email": "..."} and should answer 2xx.
-const WAITLIST_ENDPOINT = '';
+const WAITLIST_ENDPOINT = 'https://formspree.io/f/mqpbpzyz';
 
 (function () {
   const A = 'assets/';

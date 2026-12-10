@@ -9,4 +9,4 @@ Built from Eniola's "Bonnie waitlist" design canvas (Waitlist and Privacy boards
 - `site.css`: logo and shared styles. `assets/`: images, cursor and the logo video.
 - `CNAME`: the custom domain. Do not delete.
 
-Invite requests: set `WAITLIST_ENDPOINT` at the top of `waitlist.js`. Until then the form tells visitors invites open soon and saves nothing.
+Invite requests go to Formspree (form "Bonnie waitlist", endpoint set as `WAITLIST_ENDPOINT` at the top of `waitlist.js`). Emails arrive in the Formspree dashboard and inbox.
